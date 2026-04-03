@@ -1,0 +1,72 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Guitar Practice Assistant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Guitar Practice Assistant</h2>
+    <p>Interactive tools for fretboard exploration, chord theory, and practice.</p>
+</div>
+
+<p class="section-title">Phase 1 — Available Now</p>
+<div class="feature-grid">
+
+    <a href="{% url 'core:fretboard' %}" class="feature-card">
+        <div class="feature-card-icon">&#9632;</div>
+        <h3>Fretboard Visualizer</h3>
+        <p>Explore the full neck and see every note across all 22 frets in standard tuning.</p>
+    </a>
+
+    <a href="{% url 'core:chord_inversions' %}" class="feature-card">
+        <div class="feature-card-icon">&#9670;</div>
+        <h3>Chord Inversions</h3>
+        <p>Select any chord and see all voicings highlighted across the entire fretboard.</p>
+    </a>
+
+</div>
+
+<p class="section-title">Phase 2 — Coming Next</p>
+<div class="feature-grid">
+
+    <div class="feature-card disabled">
+        <span class="card-soon">Soon</span>
+        <div class="feature-card-icon">&#9711;</div>
+        <h3>Circle of Fifths</h3>
+        <p>Interactive circle with related chords, common progressions, and modal relationships.</p>
+    </div>
+
+    <div class="feature-card disabled">
+        <span class="card-soon">Soon</span>
+        <div class="feature-card-icon">&#9135;</div>
+        <h3>Scale Visualizer</h3>
+        <p>Pentatonic, major, minor, and all 7 modes displayed across the neck.</p>
+    </div>
+
+    <div class="feature-card disabled">
+        <span class="card-soon">Soon</span>
+        <div class="feature-card-icon">&#9836;</div>
+        <h3>Chord Progressions</h3>
+        <p>Common progressions by key and style — Rock, Blues, Jazz — with Roman numeral notation.</p>
+    </div>
+
+</div>
+
+<p class="section-title">Phase 3 — Games &amp; AI</p>
+<div class="feature-grid">
+
+    <div class="feature-card disabled">
+        <span class="card-soon">Soon</span>
+        <div class="feature-card-icon">&#9654;</div>
+        <h3>Note Trainer</h3>
+        <p>Drill every note on the fretboard with interactive games and session score tracking.</p>
+    </div>
+
+    <div class="feature-card disabled">
+        <span class="card-soon">Soon</span>
+        <div class="feature-card-icon">&#9881;</div>
+        <h3>AI Practice Assistant</h3>
+        <p>Chat with Claude for context-aware practice advice, exercises, and theory explanations.</p>
+    </div>
+
+</div>
+{% endblock %}

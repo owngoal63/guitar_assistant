@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Guitar Practice Assistant{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <h1>Guitar<br>Assistant</h1>
+            <p>Personal practice companion</p>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-label">Phase 1</div>
+            <ul class="nav-links">
+                <li>
+                    <a href="{% url 'core:index' %}"
+                       class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'core:fretboard' %}"
+                       class="{% if request.resolver_match.url_name == 'fretboard' %}active{% endif %}">
+                        Fretboard Visualizer
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'core:chord_inversions' %}"
+                       class="{% if request.resolver_match.url_name == 'chord_inversions' %}active{% endif %}">
+                        Chord Inversions
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-label">Coming Soon</div>
+            <ul class="nav-links">
+                <li><span class="nav-item-disabled">Circle of Fifths</span></li>
+                <li><span class="nav-item-disabled">Scale Visualizer</span></li>
+                <li><span class="nav-item-disabled">Chord Progressions</span></li>
+                <li><span class="nav-item-disabled">Note Trainer</span></li>
+                <li><span class="nav-item-disabled">AI Assistant</span></li>
+            </ul>
+        </div>
+
+        <div class="theme-toggle-row">
+            <button class="btn btn-ghost theme-toggle-btn" id="themeToggle" title="Toggle light/dark mode">
+                <span id="themeIcon">☀️</span>
+                <span id="themeLabel">Light mode</span>
+            </button>
+        </div>
+
+        <div class="online-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Checking...</span>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+<!-- Core JS (always loaded) -->
+<script src="{% static 'js/music_theory.js' %}"></script>
+<script src="{% static 'js/fretboard.js' %}"></script>
+
+{% block extra_js %}{% endblock %}
+
+<script>
+    // Theme toggle
+    (function() {
+        const html    = document.documentElement;
+        const btn     = document.getElementById('themeToggle');
+        const icon    = document.getElementById('themeIcon');
+        const label   = document.getElementById('themeLabel');
+        const saved   = localStorage.getItem('theme') || 'dark';
+
+        function applyTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            if (theme === 'light') {
+                icon.textContent  = '🌙';
+                label.textContent = 'Dark mode';
+            } else {
+                icon.textContent  = '☀️';
+                label.textContent = 'Light mode';
+            }
+        }
+
+        applyTheme(saved);
+
+        btn.addEventListener('click', function() {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', next);
+            applyTheme(next);
+        });
+    })();
+
+    // Online / offline status indicator
+    function updateStatus() {
+        const dot  = document.getElementById('statusDot');
+        const text = document.getElementById('statusText');
+        if (navigator.onLine) {
+            dot.className  = 'status-dot online';
+            text.textContent = 'Online';
+        } else {
+            dot.className  = 'status-dot offline';
+            text.textContent = 'Offline — AI features unavailable';
+        }
+    }
+    window.addEventListener('online',  updateStatus);
+    window.addEventListener('offline', updateStatus);
+    updateStatus();
+</script>
+
+</body>
+</html>

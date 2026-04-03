@@ -1,0 +1,92 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Fretboard Visualizer — Guitar Assistant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Fretboard Visualizer</h2>
+    <p>Standard tuning (E A D G B e) &mdash; 22 frets</p>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+    <div class="control-group">
+        <label for="noteFilter">Highlight note</label>
+        <select id="noteFilter">
+            <option value="">— All notes —</option>
+            <option>C</option><option>C#</option><option>D</option>
+            <option>D#</option><option>E</option><option>F</option>
+            <option>F#</option><option>G</option><option>G#</option>
+            <option>A</option><option>A#</option><option>B</option>
+        </select>
+    </div>
+
+    <div class="control-group">
+        <label>&nbsp;</label>
+        <button class="btn btn-outline" id="btnShowAll">Show all notes</button>
+    </div>
+
+    <div class="control-group">
+        <label>&nbsp;</label>
+        <button class="btn btn-ghost" id="btnClear">Clear</button>
+    </div>
+</div>
+
+<!-- Fretboard -->
+<div class="fretboard-scroll" id="fretboard-container"></div>
+
+<!-- Legend -->
+<div class="legend mt-4">
+    <div class="legend-item">
+        <div class="legend-dot root"></div>
+        <span>Selected / Root note</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-dot tone"></div>
+        <span>Other notes (show all mode)</span>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const fb = new FretboardRenderer('fretboard-container', {
+        numFrets: 22,
+        tuning: MusicTheory.STANDARD_TUNING,
+    });
+
+    function highlightNote(note) {
+        if (!note) { fb.clearHighlights(); return; }
+        const positions = MusicTheory.getAllNotePositions(MusicTheory.STANDARD_TUNING)
+            .filter(p => p.note === note)
+            .map(p => ({ string: p.string, fret: p.fret, type: 'root', label: p.note }));
+        fb.highlight(positions);
+    }
+
+    function showAll() {
+        document.getElementById('noteFilter').value = '';
+        const positions = MusicTheory.getAllNotePositions(MusicTheory.STANDARD_TUNING)
+            .map(p => ({
+                string: p.string,
+                fret: p.fret,
+                type: 'tone',
+                label: p.note,
+            }));
+        fb.highlight(positions);
+    }
+
+    document.getElementById('noteFilter').addEventListener('change', e => {
+        highlightNote(e.target.value);
+    });
+
+    document.getElementById('btnShowAll').addEventListener('click', showAll);
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+        document.getElementById('noteFilter').value = '';
+        fb.clearHighlights();
+    });
+});
+</script>
+{% endblock %}
